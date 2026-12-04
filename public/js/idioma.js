@@ -10,11 +10,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const imagenMenu = document.getElementById("keyframes2");
     const main = document.getElementById("main");
 
-    const itemModo = document.getElementById("item-modo");
-    const iconoModo = document.getElementById("icono-modo");
+    const itemModo = document.getElementById('item-modo');
+    const iconoModo = document.getElementById('icono-modo');
 
-    const ICONO_LUNA = "../../public/svg/moon-sat.svg";
-    const ICONO_SOL = "../../public/svg/sun-light.svg";
+    const ICONO_LUNA = '/svg/moon-sat.svg';
+    const ICONO_SOL = '/svg/sun-light.svg';
 
     // ==========================================
     // 2. MENÚ LATERAL

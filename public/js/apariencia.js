@@ -13,28 +13,73 @@ document.addEventListener("DOMContentLoaded", () => {
     const itemModo = document.getElementById("item-modo");
     const iconoModo = document.getElementById("icono-modo");
 
-    const ICONO_LUNA = "../../public/svg/moon-sat.svg";
-    const ICONO_SOL = "../../public/svg/sun-light.svg";
+    const ICONO_LUNA = "/svg/moon-sat.svg";
+    const ICONO_SOL = "/svg/sun-light.svg";
+
 
     // ==========================================
-    // 2. MENÚ HAMBURGUESA
+    // 2. FUNCIONES PARA CAMBIAR LOS ICONOS
     // ==========================================
 
-    if (menu && sidebar && main && imagen) {
+    // Guardar la ruta original de cada icono
+    function rutaBase(img) {
+
+        if (!img.dataset.base) {
+            img.dataset.base = img.getAttribute("src");
+        }
+
+        return img.dataset.base;
+    }
+
+
+    // Cambiar entre el icono normal y su versión blanca
+    function aplicarIcono(img, oscuro) {
+
+        const base = rutaBase(img);
+
+        img.src = oscuro
+            ? base.replace(/\.svg$/, "White.svg")
+            : base;
+    }
+
+
+    // Actualizar todos los iconos SVG de la página
+    function actualizarIconos(oscuro) {
+
+        document.querySelectorAll('img[src*="svg/"]').forEach(img => {
+
+            // El icono de luna/sol se controla por separado
+            if (img === iconoModo) return;
+
+            aplicarIcono(img, oscuro);
+
+        });
+    }
+
+
+    // ==========================================
+    // 3. MENÚ HAMBURGUESA
+    // ==========================================
+
+    if (menu && sidebar && main) {
 
         menu.addEventListener("click", () => {
 
             sidebar.classList.toggle("menu-toggle");
             main.classList.toggle("menu-toggle");
 
-            if (imagen.src.includes("keyframes.svg") &&
-                !imagen.src.includes("keyframes-solid.svg")) {
+            if (imagen) {
 
-                imagen.src = "../../public/svg/keyframes-solid.svg";
+                const actual = rutaBase(imagen);
 
-            } else {
+                imagen.dataset.base = actual.endsWith("/keyframes.svg")
+                    ? "/svg/keyframes-solid.svg"
+                    : "/svg/keyframes.svg";
 
-                imagen.src = "../../public/svg/keyframes.svg";
+                aplicarIcono(
+                    imagen,
+                    document.body.classList.contains("modo-oscuro")
+                );
 
             }
 
@@ -42,8 +87,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
+
     // ==========================================
-    // 3. TARJETAS DE APARIENCIA
+    // 4. TARJETAS DE APARIENCIA
     // ==========================================
 
     const tarjetas = document.querySelectorAll(".tarjeta");
@@ -74,8 +120,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
+
     // ==========================================
-    // 4. APLICAR MODO CLARO U OSCURO
+    // 5. APLICAR MODO CLARO U OSCURO
     // ==========================================
 
     function aplicarModoOscuro(activo, guardar = true) {
@@ -84,39 +131,47 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Sincronizar el interruptor lateral
         if (itemModo) {
-            itemModo.setAttribute(
-                "aria-checked",
-                String(activo)
-            );
+            itemModo.setAttribute("aria-checked", String(activo));
         }
 
         // Cambiar el icono de luna por el de sol
         if (iconoModo) {
-            iconoModo.src = activo ? ICONO_SOL : ICONO_LUNA;
-        }
+    iconoModo.dataset.base = activo ? ICONO_SOL : ICONO_LUNA;
+    aplicarIcono(iconoModo, activo);
+}
 
-        // Actualizar también las tarjetas de apariencia
+        // Cambiar los colores de todos los iconos SVG
+        actualizarIconos(activo);
+
+        // Actualizar las tarjetas de apariencia
         actualizarTarjetas(activo ? "oscuro" : "claro");
 
-        // Recordar el modo seleccionado
+        // Guardar el modo seleccionado
         if (guardar) {
+
             try {
+
                 localStorage.setItem(
                     "modoOscuro",
                     activo ? "1" : "0"
                 );
+
             } catch (error) {
+
                 console.warn(
                     "No se pudo guardar la preferencia de apariencia.",
                     error
                 );
+
             }
+
         }
 
     }
 
+
     // ==========================================
-    // 5. INTERRUPTOR DEL MENÚ LATERAL
+    // 6. INTERRUPTOR DEL MENÚ LATERAL
     // ==========================================
 
     if (itemModo) {
@@ -132,8 +187,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
+
     // ==========================================
-    // 6. BOTONES DE LAS TARJETAS
+    // 7. BOTONES DE LAS TARJETAS
     // ==========================================
 
     tarjetas.forEach((tarjeta) => {
@@ -146,32 +202,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const modoElegido = tarjeta.dataset.modo;
 
-            // Aplicar el tema y sincronizar toda la interfaz
             aplicarModoOscuro(modoElegido === "oscuro");
 
         });
 
     });
 
+
     // ==========================================
-    // 7. RESTAURAR EL MODO GUARDADO
+    // 8. RESTAURAR EL MODO GUARDADO
     // ==========================================
 
     let modoGuardado = "0";
 
     try {
+
         modoGuardado = localStorage.getItem("modoOscuro") || "0";
+
     } catch (error) {
+
         console.warn(
             "No se pudo recuperar la preferencia de apariencia.",
             error
         );
+
     }
 
     aplicarModoOscuro(modoGuardado === "1", false);
 
+
     // ==========================================
-    // 8. BOTONES PREPARADOS PARA CONECTARSE
+    // 9. BOTONES PREPARADOS PARA CONECTARSE
     // ==========================================
 
     document.querySelectorAll("[data-accion]").forEach((boton) => {
@@ -182,21 +243,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
             console.log("Clic en:", accion);
 
-            // Aquí se podrá conectar la lógica de cada acción.
-            // Por ejemplo: abrir una vista o cerrar la sesión.
-
         });
 
     });
 
+
     // ==========================================
-    // 9. NAVEGACIÓN ENTRE LAS VISTAS
+    // 10. NAVEGACIÓN ENTRE LAS VISTAS
     // ==========================================
 
     const rutasVistas = {
+
         menu: "/?url=home",
         chat: "/?url=chat",
         configuracion: "/?url=configuracion"
+
     };
 
     document.querySelectorAll(".btn-sidebar[data-accion]").forEach((boton) => {

@@ -4,12 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Apariencia</title>
-    <link rel="stylesheet" href="/css/plantilla.css">
     <link rel="stylesheet" href="/css/apariencia.css">
     <link rel="stylesheet" href="/css/modal-usuario.css">
-    <script src="/js/plantilla.js"></script>
+    <script src="/js/apariencia.js"></script>
 </head>
 
 <body>
@@ -78,7 +76,7 @@
                     </button>
                 </li>
                 <li>
-                    <button class="btn-sidebar" data-accion="configuracion" aria-current="page">
+                    <button class="btn-sidebar selected" data-accion="configuracion" aria-current="page">
                         <img src="/svg/gear-solid-full.svg" alt="">
                         <span class="texto">Configuración</span>
                     </button>
@@ -230,11 +228,10 @@
 
         </section>
 
-        <script src="/js/apariencia.js"></script>
+
 
     </main>
 
-    <script src="/js/modal-usuario.js"></script>
 
 </body>
 

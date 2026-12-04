@@ -565,7 +565,6 @@ button.card1:hover, button.card2:hover, button.card3:hover{
 
 
 
-
 /*Codigo de Oyoque Para la vista de notificaiones*/
 
 /* ========================================
@@ -627,8 +626,7 @@ button.card1:hover, button.card2:hover, button.card3:hover{
     display: flex;
     align-items: center;
     justify-content: center;
-
-    color: #073b36;
+    color: #000000;
     cursor: pointer;
 }
 
@@ -788,4 +786,18 @@ body.modo-oscuro .estado-notificaciones {
     .texto-notificacion {
         font-size: 0.9rem;
     }
+}
+
+/* ========================================
+   COLOR DE LA CAMPANA SEGÚN EL MODO
+======================================== */
+
+/* Modo claro */
+.control-notificaciones {
+    color: #000000;
+}
+
+/* Modo oscuro */
+body.modo-oscuro .control-notificaciones {
+    color: #ffffff;
 }

@@ -967,3 +967,55 @@ body.modo-oscuro {
         transform: none;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ========================================
+   AJUSTE DE COLORES PARA MODO OSCURO
+======================================== */
+
+/* Texto de las tarjetas de configuración */
+body.modo-oscuro .idioma,
+body.modo-oscuro .apariencia,
+body.modo-oscuro .privacidad,
+body.modo-oscuro .soporte,
+body.modo-oscuro .seguridad,
+body.modo-oscuro .datos {
+    color: #f1f5f9;
+}
+
+/* Elementos de la vista Apariencia */
+body.modo-oscuro .tarjeta,
+body.modo-oscuro .seccion-otros {
+    color: var(--color-h1);
+}
+
+body.modo-oscuro .tarjeta h2,
+body.modo-oscuro .seccion-otros h2 {
+    color: var(--color-h1);
+}
+
+body.modo-oscuro .texto-seleccion {
+    color: #CBD5E1;
+}
+
+body.modo-oscuro .tarjeta.seleccionada .texto-seleccion {
+    color: #FFFFFF;
+}

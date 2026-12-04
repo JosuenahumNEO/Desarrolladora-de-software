@@ -5,10 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Notificaciones</title>
-    
     <link rel="stylesheet" href="/css/notificaciones.css">
     <link rel="stylesheet" href="/css/modal-usuario.css">
-    <script src="/js/notificaciones.js"></script>
+    <script src="/js/notificaciones.js" defer></script>
 </head>
 
 <body>
@@ -67,7 +66,7 @@
                 <li>
                     <button class="btn-sidebar" data-accion="menu">
                         <img src="/svg/border-all-solid-full.svg" alt="">
-                        <span class="texto">Menú</span>
+                        <span class="texto">Menu</span>
                     </button>
                 </li>
                 <li>
@@ -77,21 +76,22 @@
                     </button>
                 </li>
                 <li>
-                    <button class="btn-sidebar" data-accion="configuracion" aria-current="page">
+                    <button class="btn-sidebar selected" data-accion="configuracion" aria-current="page">
                         <img src="/svg/gear-solid-full.svg" alt="">
-                        <span class="texto">Configuración</span>
+                        <span class="texto">Configuracion</span>
                     </button>
                 </li>
                 <li>
                     <!-- No lleva algun data-accion porque el JS la maneja aparte (para el modo oscuro) -->
                     <button class="btn-sidebar" id="item-modo" role="switch" aria-checked="false">
-                        <img id="icono-modo" src="/svg/moon-sat.svg" alt="">
+                        <img id="icono-modo" src="/public/svg/moon-sat.svg" alt="">
                         <span class="texto">Modo oscuro</span>
                         <span class="switch">
                             <span class="slider"></span>
                         </span>
                     </button>
                 </li>
+
 
                 <!--Logout-->
                 <li class="down">
