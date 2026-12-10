@@ -40,6 +40,12 @@ php -S localhost:8000 -t public
 
 La aplicación estará disponible en `http://localhost:8000`.
 
+## Frontend en React
+
+La interfaz nueva vive en [`frontend/`](frontend/README.md) (React + Vite). Para desarrollo, arranca la API PHP
+(`php -S localhost:8000 -t public`) y en otra terminal `cd frontend && npm install && npm run dev`
+(abre `http://localhost:5173`). Las vistas PHP de `src/Views/` siguen en el repositorio mientras termina la migración.
+
 ## Estructura del Proyecto
 
 - `.env.example`: Plantilla de variables de entorno para configuración local (el archivo `.env` resultante está protegido por `.gitignore`).

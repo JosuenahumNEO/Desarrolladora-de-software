@@ -2,10 +2,16 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "preview-estatico",
-      "runtimeExecutable": "node",
-      "runtimeArgs": ["C:/Users/rafae/AppData/Local/Temp/claude/s/805797173480/scratchpad/preview/server.js"],
-      "port": 8765
+      "name": "api-php",
+      "runtimeExecutable": "C:/Users/rafae/AppData/Local/Microsoft/WinGet/Packages/PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe/php.exe",
+      "runtimeArgs": ["-S", "localhost:8000", "-t", "public"],
+      "port": 8000
+    },
+    {
+      "name": "frontend",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "frontend", "run", "dev"],
+      "port": 5173
     }
   ]
 }

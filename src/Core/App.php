@@ -22,7 +22,7 @@ class App
         $this->controller = new $controllerClass;
 
         if (isset($url[1])) {
-            if (method_exists($this->controller, $url[1])) {
+            if ($this->isRoutable($this->controller, $url[1])) {
                 $this->method = $url[1];
                 unset($url[1]);
             }
@@ -42,10 +42,39 @@ class App
         call_user_func_array([$this->controller, $this->method], $this->params);
     }
 
+    /**
+     * Solo se pueden invocar por URL los métodos públicos declarados en el
+     * propio controlador (no los heredados de Core\Controller como view() o
+     * model(), ni métodos mágicos o estáticos).
+     */
+    private function isRoutable(object $controller, string $method): bool
+    {
+        if (!method_exists($controller, $method) || str_starts_with($method, '__')) {
+            return false;
+        }
+
+        $ref = new \ReflectionMethod($controller, $method);
+
+        return $ref->isPublic()
+            && !$ref->isStatic()
+            && $ref->getDeclaringClass()->getName() === get_class($controller);
+    }
+
     public function parseUrl()
     {
-        if (isset($_GET['url'])) {
-            return explode('/', filter_var(rtrim($_GET['url'], '/'), FILTER_SANITIZE_URL));
+        $url = $_GET['url'] ?? null;
+
+        // Sin ?url= (p. ej. /api/login bajo `php -S`), se usa la ruta de la petición.
+        if ($url === null) {
+            $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+            $path = trim($path, '/');
+            if ($path !== '' && $path !== 'index.php') {
+                $url = $path;
+            }
+        }
+
+        if ($url !== null && trim($url, '/') !== '') {
+            return explode('/', filter_var(rtrim($url, '/'), FILTER_SANITIZE_URL));
         }
         return ['home'];
     }

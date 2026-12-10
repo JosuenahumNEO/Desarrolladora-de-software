@@ -4,13 +4,13 @@ namespace App\Core;
 
 abstract class Controller
 {
-    public function model(string $model): object
+    protected function model(string $model): object
     {
         $modelClass = "\\App\\Models\\" . $model;
         return new $modelClass();
     }
 
-    public function view(string $view, array $data = []): void
+    protected function view(string $view, array $data = []): void
     {
         $viewsDir = dirname(__DIR__) . '/Views/';
 

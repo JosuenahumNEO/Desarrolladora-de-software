@@ -16,3 +16,7 @@
 .DS_Store
 Thumbs.db
 
+
+# Frontend (React + Vite)
+/frontend/node_modules/
+/frontend/dist/
