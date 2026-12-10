@@ -1,0 +1,469 @@
+/* =============================================================================
+   PortDevs Solutions — Sistema de diseño (tokens + base)
+   Cargar ANTES que cualquier otra hoja en TODAS las vistas.
+
+   Paleta: tinta slate + verde azulado (teal), coherente con el logo (cubo
+   monocromo) y el giro de desarrollo de software.
+     Claro : fondo #F8FAFC · texto #0F172A · primario #0F766E
+     Oscuro: fondo #0B1120 · texto #F1F5F9 · primario #2DD4BF
+   Tipografía: Plus Jakarta Sans (títulos) + Inter (texto).
+
+   El modo oscuro se activa con la clase  .modo-oscuro  en <body> (vistas internas)
+   o en <html> (login y registro); la ponen los JS.
+   Accesibilidad (ajustes.js) puede sobrescribir:
+     --fuente-app        fuente elegida por el usuario
+     --color-h1          color de texto elegido por el usuario
+     --filtro-contraste  filtro de contraste
+   ============================================================================= */
+
+:root {
+    color-scheme: light;
+
+    /* ---- Primitivos ---- */
+    --slate-50:  #F8FAFC;
+    --slate-100: #F1F5F9;
+    --slate-200: #E2E8F0;
+    --slate-300: #CBD5E1;
+    --slate-400: #94A3B8;
+    --slate-500: #64748B;
+    --slate-600: #475569;
+    --slate-700: #334155;
+    --slate-800: #1E293B;
+    --slate-900: #0F172A;
+    --slate-950: #0B1120;
+
+    --teal-50:  #F0FDFA;
+    --teal-100: #CCFBF1;
+    --teal-200: #99F6E4;
+    --teal-300: #5EEAD4;
+    --teal-400: #2DD4BF;
+    --teal-500: #14B8A6;
+    --teal-600: #0D9488;
+    --teal-700: #0F766E;
+    --teal-800: #115E59;
+    --teal-900: #134E4A;
+    --teal-950: #042F2E;
+
+    /* ---- Semánticos (modo claro) ---- */
+    --bg:            var(--slate-50);
+    --surface:       #FFFFFF;
+    --surface-2:     var(--slate-100);
+    --surface-3:     var(--slate-200);
+    --surface-ink:   var(--slate-900);   /* bloques oscuros de marca (hero, paneles) */
+    --on-ink:        #F8FAFC;
+    --on-ink-muted:  #CBD5E1;
+
+    --border:        var(--slate-200);
+    --border-strong: var(--slate-300);
+
+    --text:          var(--slate-900);
+    --text-muted:    var(--slate-600);
+    --text-subtle:   var(--slate-500);
+
+    --primary:        var(--teal-700);
+    --primary-hover:  var(--teal-800);
+    --primary-active: var(--teal-900);
+    --primary-soft:   var(--teal-50);
+    --primary-soft-2: var(--teal-100);
+    --primary-text:   var(--teal-700);  /* enlaces / texto de acento sobre fondo */
+    --on-primary:     #FFFFFF;
+    --accent:         var(--teal-500);  /* solo decorativo: degradados, puntos */
+
+    --danger:        #DC2626;
+    --danger-hover:  #B91C1C;
+    --danger-soft:   #FEF2F2;
+    --danger-text:   #B91C1C;
+    --on-danger:     #FFFFFF;
+
+    --success:       #15803D;
+    --success-soft:  #F0FDF4;
+    --success-text:  #15803D;
+
+    --warning:       #B45309;
+    --warning-soft:  #FFFBEB;
+    --warning-text:  #92400E;
+
+    --info:          #1D4ED8;
+    --info-soft:     #EFF6FF;
+    --info-text:     #1D4ED8;
+
+    --ring:          var(--teal-600);
+    --overlay:       rgba(15, 23, 42, 0.55);
+
+    --input-bg:      #FFFFFF;
+    --input-border:  var(--slate-300);
+
+    /* Iconos SVG monocromos (archivos negros): atenuación en claro */
+    --icon-filter: none;
+    --icon-opacity: 0.82;
+
+    /* ---- Tipografía ---- */
+    --font-body:    var(--fuente-app, 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif);
+    --font-heading: var(--fuente-app, 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif);
+    --font-mono:    'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+    --text-xs:   0.75rem;
+    --text-sm:   0.875rem;
+    --text-base: 1rem;
+    --text-lg:   1.125rem;
+    --text-xl:   1.25rem;
+    --text-2xl:  1.5rem;
+    --text-3xl:  1.875rem;
+    --text-4xl:  2.25rem;
+    --text-5xl:  clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+
+    --leading-tight: 1.2;
+    --leading-snug:  1.35;
+    --leading:       1.6;
+
+    /* ---- Espaciado (base 4px) ---- */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+
+    /* ---- Radios ---- */
+    --radius-sm:   6px;
+    --radius:      10px;
+    --radius-lg:   14px;
+    --radius-xl:   20px;
+    --radius-full: 999px;
+
+    /* ---- Sombras ---- */
+    --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.06);
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow:    0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.05);
+    --shadow-lg: 0 16px 40px -12px rgba(15, 23, 42, 0.18), 0 4px 12px -4px rgba(15, 23, 42, 0.08);
+    --shadow-focus: 0 0 0 3px rgba(13, 148, 136, 0.28);
+
+    /* ---- Movimiento ---- */
+    --ease:      cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+    --dur-fast:  140ms;
+    --dur:       200ms;
+    --dur-slow:  320ms;
+
+    /* ---- Layout de la app ---- */
+    --header-h:        4rem;
+    --sidebar-w:       4.5rem;
+    --sidebar-w-open:  15rem;
+    --content-max:     72rem;
+
+    /* ---- Alias heredados (otras hojas/JS antiguos aún los leen) ---- */
+    --color-bg-body:      var(--bg);
+    --color-h2-p:         var(--on-primary);
+    --color-button:       var(--primary);
+    --color-interactive:  var(--primary);
+    --bg-card:            var(--surface);
+    --bg-panel:           var(--surface);
+    --bg-input:           var(--input-bg);
+    --bg-gris:            var(--surface-2);
+    --texto-suave:        var(--text-muted);
+    --menu-color:         var(--text);
+    --Advertencia-color1: var(--danger-hover);
+    --Advertencia-color2: var(--danger);
+    --sombra:             var(--shadow);
+    --btn-azul:           var(--slate-700);
+    --btn-guardar:        var(--primary);
+    --verde-ok-bg:        var(--success-soft);
+}
+
+body.modo-oscuro,
+html.modo-oscuro {
+    color-scheme: dark;
+
+    --bg:            var(--slate-950);
+    --surface:       var(--slate-900);
+    --surface-2:     var(--slate-800);
+    --surface-3:     var(--slate-700);
+    --surface-ink:   #060B16;
+    --on-ink:        #F8FAFC;
+    --on-ink-muted:  var(--slate-300);
+
+    --border:        #1F2A3D;
+    --border-strong: var(--slate-700);
+
+    --text:          var(--slate-100);
+    --text-muted:    var(--slate-400);
+    --text-subtle:   #8391A7;
+
+    --primary:        var(--teal-400);
+    --primary-hover:  var(--teal-300);
+    --primary-active: var(--teal-200);
+    --primary-soft:   rgba(45, 212, 191, 0.10);
+    --primary-soft-2: rgba(45, 212, 191, 0.18);
+    --primary-text:   var(--teal-300);
+    --on-primary:     var(--teal-950);
+    --accent:         var(--teal-400);
+
+    --danger:        #EF4444;
+    --danger-hover:  #F87171;
+    --danger-soft:   rgba(239, 68, 68, 0.12);
+    --danger-text:   #FCA5A5;
+    --on-danger:     #1F0505;
+
+    --success:       #22C55E;
+    --success-soft:  rgba(34, 197, 94, 0.12);
+    --success-text:  #86EFAC;
+
+    --warning:       #F59E0B;
+    --warning-soft:  rgba(245, 158, 11, 0.12);
+    --warning-text:  #FCD34D;
+
+    --info:          #60A5FA;
+    --info-soft:     rgba(96, 165, 250, 0.12);
+    --info-text:     #93C5FD;
+
+    --ring:          var(--teal-400);
+    --overlay:       rgba(2, 6, 23, 0.72);
+
+    --input-bg:      var(--slate-900);
+    --input-border:  var(--slate-700);
+
+    --icon-filter:  invert(1);
+    --icon-opacity: 0.88;
+
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45);
+    --shadow:    0 6px 16px -4px rgba(0, 0, 0, 0.55);
+    --shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.7);
+    --shadow-focus: 0 0 0 3px rgba(45, 212, 191, 0.32);
+
+    --btn-azul:   var(--slate-700);
+}
+
+/* El color de texto elegido en Accesibilidad (ajustes.js lo pone en <body>)
+   se resuelve aquí, en body, para que gane sobre el valor de :root. */
+body {
+    --text: var(--color-h1, var(--slate-900));
+}
+
+body.modo-oscuro,
+html.modo-oscuro body {
+    --text: var(--color-h1, var(--slate-100));
+}
+
+/* =============================================================================
+   Reset y base
+   ============================================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--leading);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    line-height: var(--leading-tight);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--text);
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+img,
+svg,
+video,
+canvas {
+    display: block;
+    max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+    font: inherit;
+    color: inherit;
+}
+
+button,
+[role="button"],
+a,
+label[for],
+select,
+summary {
+    cursor: pointer;
+}
+
+a {
+    color: var(--primary-text);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+::selection {
+    background-color: var(--primary-soft-2);
+    color: var(--text);
+}
+
+/* `hidden` siempre gana sobre display:flex/grid */
+[hidden] {
+    display: none !important;
+}
+
+.hidden {
+    display: none !important;
+}
+
+:focus {
+    outline: none;
+}
+
+:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Texto solo para lectores de pantalla */
+.sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Scrollbar discreta */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+}
+
+/* =============================================================================
+   Componentes genéricos reutilizables (opcionales para vistas nuevas)
+   ============================================================================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: 0.625rem 1.125rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease),
+                color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease),
+                transform var(--dur-fast) var(--ease);
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--on-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+    background-color: var(--surface);
+    color: var(--text);
+    border-color: var(--border-strong);
+}
+
+.btn-secondary:hover {
+    background-color: var(--surface-2);
+}
+
+.btn-ghost {
+    background-color: transparent;
+    color: var(--text);
+}
+
+.btn-ghost:hover {
+    background-color: var(--surface-2);
+}
+
+.btn-danger {
+    background-color: var(--danger);
+    color: var(--on-danger);
+}
+
+.btn-danger:hover {
+    background-color: var(--danger-hover);
+}
+
+.card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+/* =============================================================================
+   Movimiento reducido
+   ============================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

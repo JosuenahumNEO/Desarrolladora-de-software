@@ -17,10 +17,10 @@ document.addEventListener("DOMContentLoaded", function () {
             if (imagenMenu) {
                 if (imagenMenu.src.includes("keyframes-solid.svg")) {
                     imagenMenu.src =
-                        "../../public/svg/keyframes.svg";
+                        "/svg/keyframes.svg";
                 } else {
                     imagenMenu.src =
-                        "../../public/svg/keyframes-solid.svg";
+                        "/svg/keyframes-solid.svg";
                 }
             }
         });
@@ -33,8 +33,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const itemModo = document.getElementById("item-modo");
     const iconoModo = document.getElementById("icono-modo");
 
-    const ICONO_LUNA = "../../public/svg/moon-sat.svg";
-    const ICONO_SOL = "../../public/svg/sun-light.svg";
+    const ICONO_LUNA = "/svg/moon-sat.svg";
+    const ICONO_SOL = "/svg/sun-light.svg";
 
     function aplicarModoOscuro(activo) {
         document.body.classList.toggle("modo-oscuro", activo);

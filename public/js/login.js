@@ -53,9 +53,9 @@ function crearToast() {
     toastEl.setAttribute('role', 'alert');
     toastEl.setAttribute('aria-live', 'assertive');
     toastEl.innerHTML = `
-        <span class="toast-error__icon">🔐</span>
+        <span class="toast-error__icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span>
         <span class="toast-error__text"></span>
-        <button class="toast-error__close" aria-label="Cerrar">✕</button>
+        <button class="toast-error__close" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     `;
 
     toastEl.querySelector('.toast-error__close').addEventListener('click', () => {
@@ -94,7 +94,7 @@ function marcarError(campo, mensaje) {
     const msg = document.createElement('p');
     msg.className = 'field-error-msg';
     msg.setAttribute('aria-live', 'polite');
-    msg.innerHTML = `<span aria-hidden="true">⚠</span> ${mensaje}`;
+    msg.textContent = mensaje;
     campo.insertAdjacentElement('afterend', msg);
 
     /* Remover estado de error cuando el usuario empieza a corregir */
@@ -143,7 +143,7 @@ if (form) {
         const boton = document.getElementById('btn-ingresar');
         if (boton) {
             boton.dataset.html = boton.innerHTML;
-            boton.textContent = 'INGRESANDO…';
+            boton.textContent = 'Ingresando…';
             boton.disabled = true;
         }
     });
@@ -185,12 +185,12 @@ document.addEventListener('DOMContentLoaded', () => {
         /* Detectar qué campo falló según el mensaje del servidor */
         let campoFallido   = inputPass;   // por defecto asumimos contraseña
         let mensajeInline  = MENSAJES.contrasena;
-        let mensajeToast   = '🔐 ' + MENSAJES.generico;
+        let mensajeToast   = MENSAJES.generico;
 
         if (textoError.includes('correo') || textoError.includes('email') || textoError.includes('usuario')) {
             campoFallido  = inputEmail;
             mensajeInline = MENSAJES.correo;
-            mensajeToast  = '📧 ' + MENSAJES.correo;
+            mensajeToast  = MENSAJES.correo;
         }
 
         /* Shake + inline error + toast; la alerta del servidor ya no hace falta */

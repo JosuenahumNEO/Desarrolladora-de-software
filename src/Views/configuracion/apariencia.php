@@ -6,7 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Apariencia</title>
-    <link rel="stylesheet" href="/css/plantilla.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/base.css">
     <link rel="stylesheet" href="/css/apariencia.css">
     <link rel="stylesheet" href="/css/modal-usuario.css">
     <script src="/js/plantilla.js"></script>
@@ -109,7 +113,6 @@
         <p class="titulo-pagina">Apariencia</p>
 
         <p>Elige el estilo visual de tu sistema.</p>
-        </header>
 
         <!-- MODOS DISPONIBLES -->
         <section class="opciones">

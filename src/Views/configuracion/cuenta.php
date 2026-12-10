@@ -6,7 +6,12 @@
   <title>Configuración de Cuenta</title>
   <link rel="icon" href="/img/usuario.jpeg" type="image/png">
   
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/vista-config.css">
   <link rel="stylesheet" href="/css/cuenta.css">
 </head>
 <body>

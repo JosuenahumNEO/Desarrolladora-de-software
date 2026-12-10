@@ -12,8 +12,11 @@ if (session_status() === PHP_SESSION_NONE) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inicio de sesión — PortDevs Solutions</title>
     <meta name="description" content="Accede a tu cuenta en PortDevs Solutions.">
-     <link rel="stylesheet" href="/css/login-registro.css">
-    <link rel="stylesheet" href="/css/login-animaciones.css">
+    <link rel="icon" href="/svg/cube-hole.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="/css/tokens.css">
 
     <!-- Aplica el modo guardado ANTES de pintar la página (evita el parpadeo claro -> oscuro) -->
     <script>
@@ -128,7 +131,7 @@ if (session_status() === PHP_SESSION_NONE) {
                 </div>
 
                 <button type="submit" class="boton-principal" id="btn-ingresar">
-                    <span>INGRESAR</span>
+                    <span>Ingresar</span>
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
                 </button>
 

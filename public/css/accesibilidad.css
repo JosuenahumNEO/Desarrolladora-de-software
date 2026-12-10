@@ -1,290 +1,253 @@
-/* Las variables de esta vista viven en <main> para no pisar las de base.css (header y sidebar).
-   El modo oscuro lo activa base.js con la clase body.modo-oscuro. */
-main {
-  --bg-main: #f4f7f9;
-  --bg-panel: #ffffff;
-  --text-primary: #1e293b;
-  --text-secondary: #64748b;
-  --border-color: #e2e8f0;
-  --input-bg: #f8fafc;
-  --card-bg: #e2e8f0;
-  --green-btn: #00b894;
-  --green-hover: #00a383;
-  --green-accept: #00b894;
-  --blue-btn: #3b82f6;
-  --red-btn: #ef4444;
-  --red-hover: #dc2626;
-  --red-light: #fee2e2;
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
-  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
-}
-
-body.modo-oscuro main {
-  --bg-main: #0f172a;
-  --bg-panel: #2a2c36;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --border-color: #334155;
-  --input-bg: #1e1f26;
-  --card-bg: #353846;
-  --red-light: #4c1d1d;
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
-}
-
-/* Contenedor de la vista dentro del <main> compartido */
-.main-content {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: calc(100vh - 8rem);
-  padding: 2rem 3rem;
-  background-color: var(--bg-panel);
-  color: var(--text-primary);
-  border-radius: 1rem;
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-}
-
-/* Barra de título: botón Regresar a la izquierda, título al centro */
-.main-content .barra-titulo {
-  border-bottom: 1px solid var(--border-color);
-  margin-bottom: 2rem;
-  padding-bottom: 1rem;
-}
-
-.main-content .titulo-pagina {
-  color: var(--text-primary);
-  font-size: 1.8rem;
-  font-weight: 700;
-}
-
-/* Aviso flotante (reemplaza a los alert) */
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 2rem;
-  transform: translateX(-50%);
-  z-index: 600;
-  max-width: calc(100vw - 2rem);
-  padding: 0.8rem 1.4rem;
-  border-radius: 0.6rem;
-  background-color: #0f172a;
-  color: #ffffff;
-  font-size: 0.95rem;
-  font-weight: 600;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-}
-.toast.error { background-color: #b91c1c; }
-.toast.ok { background-color: #047857; }
+/* =============================================================================
+   CONFIGURACIÓN — Accesibilidad
+   Requiere: tokens.css, base.css y vista-config.css cargados ANTES
+   ============================================================================= */
 
 .accesibilidad-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px;
-  max-width: 950px;
-  margin: 0 auto;
-  width: 100%;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+    width: 100%;
+    max-width: 58rem;
+    margin: 0 auto;
 }
 
 .control-card {
-  background-color: var(--card-bg);
-  border-radius: 12px;
-  padding: 25px 30px;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
 }
 
-.card-label {
-  display: block;
-  font-size: 1.15rem;
-  font-weight: 600;
-  text-align: center;
-  margin-bottom: 20px;
-}
-
-.slider-row {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.slider-row input[type="range"] {
-  flex: 1;
-  accent-color: #2563eb;
-  height: 6px;
-  cursor: pointer;
-}
-
-.size-indicator {
-  font-size: 1rem;
-  font-weight: 500;
-}
-
-.bold-a {
-  font-size: 1.7rem;
-  font-weight: 900;
-}
-
-.font-preview-card {
-  padding: 0;
-  overflow: hidden;
-  border: 2px dashed #ef4444;
-  background-color: transparent;
-}
-
-.font-select-bar {
-  background-color: #cbd5e1;
-  padding: 12px 15px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: #1e293b;
-}
-
-.font-dropdown {
-  background: transparent;
-  border: none;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #1e293b;
-  cursor: pointer;
-  outline: none;
-}
-
-.preview-box {
-  height: 140px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.preview-text-sample {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: inherit;
-}
-
-.color-picker-card {
-  padding: 20px;
+.card-label,
+.card-label-center {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--text);
 }
 
 .card-label-center {
-  text-align: center;
-  font-size: 0.95rem;
-  font-weight: 600;
-  margin-bottom: 15px;
-  text-transform: capitalize;
+    text-transform: capitalize;
 }
 
+/* ===== Sliders ===== */
+
+.slider-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.slider-row input[type="range"] {
+    flex: 1;
+    min-height: 2.75rem;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.size-indicator {
+    display: inline-grid;
+    place-items: center;
+    min-width: 3.5rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+.bold-a {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: 800;
+}
+
+/* ===== Fuente ===== */
+
+.font-preview-card {
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.font-select-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text);
+}
+
+.font-dropdown {
+    min-width: 0;
+    max-width: 60%;
+    min-height: 2.5rem;
+    padding: 0.375rem 0.75rem;
+    border: 1px solid var(--input-border);
+    border-radius: var(--radius);
+    background-color: var(--input-bg);
+    color: var(--text);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.font-dropdown:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: var(--shadow-focus);
+}
+
+.preview-box {
+    display: grid;
+    place-items: center;
+    min-height: 9rem;
+    padding: var(--space-4);
+    background-image: radial-gradient(var(--border) 1px, transparent 1px);
+    background-size: 14px 14px;
+}
+
+.preview-text-sample {
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    color: inherit;
+}
+
+/* ===== Color ===== */
+
 .palette-content {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-  background-color: var(--bg-main);
-  padding: 20px;
-  border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    padding: var(--space-5);
+    border-radius: var(--radius);
+    background-color: var(--surface-2);
 }
 
 .preview-large-a {
-  font-size: 3.2rem;
-  font-weight: 600;
-  color: inherit;
+    flex-shrink: 0;
+    font-family: var(--font-heading);
+    font-size: 3.25rem;
+    font-weight: 700;
+    line-height: 1;
+    color: inherit;
 }
 
 .color-dots-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(7, 1.5rem);
+    gap: var(--space-2);
+}
+
+.dot,
+.dot-lg {
+    border: none;
+    border-radius: 50%;
+    padding: 0;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.12);
+    transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
 
 .dot {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  cursor: pointer;
-  transition: transform 0.1s;
+    width: 1.5rem;
+    height: 1.5rem;
 }
 
-.dot:hover {
-  transform: scale(1.15);
+.dot:hover,
+.dot-lg:hover {
+    transform: scale(1.12);
 }
 
-button.dot {
-  border: none;
-  padding: 0;
-}
-
-.dot.selected-dot {
-  box-shadow: 0 0 0 3px var(--text-primary);
-}
-
+.dot.selected-dot,
 .dot-lg.selected-dot {
-  box-shadow: 0 0 0 3px var(--text-primary);
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text);
 }
 
 .bottom-palette-dots {
-  display: flex;
-  gap: 15px;
-  margin-top: 15px;
+    display: flex;
+    gap: var(--space-3);
 }
 
 .dot-lg {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  cursor: pointer;
-  border: 1px solid var(--border-color);
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--border-strong);
 }
 
-.black-dot { background-color: #000000; }
-.white-dot { background-color: #ffffff; }
+.black-dot { background-color: #0F172A; }
+.white-dot { background-color: #FFFFFF; }
+
+/* ===== Icono decorativo ===== */
 
 .floating-accessibility-icon {
-  /* Pantallas angostas: el muñeco va debajo de las tarjetas, sin encimarse */
-  display: block;
-  width: 180px;
-  height: 180px;
-  margin: 1.5rem 0 0 0;
-  object-fit: contain;
-  opacity: 0.5;
-  pointer-events: none;
+    display: block;
+    width: 8rem;
+    height: 8rem;
+    margin: var(--space-8) auto 0;
+    object-fit: contain;
+    opacity: 0.08;
+    pointer-events: none;
 }
 
-/* Pantallas anchas: queda libre el espacio a la izquierda de las tarjetas, ahí va el muñeco */
 @media (min-width: 1500px) {
-  .floating-accessibility-icon {
-    position: absolute;
-    bottom: 1.5rem;
-    left: 3rem;
-    width: 260px;
-    height: 260px;
-    margin: 0;
-  }
+    .floating-accessibility-icon {
+        position: absolute;
+        left: var(--space-10);
+        bottom: var(--space-8);
+        width: 14rem;
+        height: 14rem;
+        margin: 0;
+    }
 }
 
 body.modo-oscuro .floating-accessibility-icon {
-  filter: invert(1);
+    filter: invert(1);
 }
 
-/* --- DISEÑO RESPONSIVE PARA DISPOSITIVOS MÓVILES Y TABLETS --- */
+/* ===== Responsive ===== */
+
 @media (max-width: 900px) {
-  .main-content {
-    padding: 25px 20px;
-    height: auto;
-  }
+    .accesibilidad-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+    }
 
-  .accesibilidad-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
+    .floating-accessibility-icon {
+        display: none;
+    }
+}
 
-  .floating-accessibility-icon {
-    display: none;
-  }
+@media (max-width: 480px) {
+    .palette-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .color-dots-grid {
+        grid-template-columns: repeat(auto-fill, 1.75rem);
+        width: 100%;
+    }
+
+    .dot {
+        width: 1.75rem;
+        height: 1.75rem;
+    }
 }

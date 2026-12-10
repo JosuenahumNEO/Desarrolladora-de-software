@@ -1,342 +1,278 @@
-/* Las variables de esta vista viven en <main> para no pisar las de base.css (header y sidebar).
-   El modo oscuro lo activa base.js con la clase body.modo-oscuro. */
-main {
-  --bg-main: #f4f7f9;
-  --bg-panel: #ffffff;
-  --text-primary: #1e293b;
-  --text-secondary: #64748b;
-  --border-color: #e2e8f0;
-  --input-bg: #f8fafc;
-  --card-bg: #e2e8f0;
-  --green-btn: #00b894;
-  --green-hover: #00a383;
-  --green-accept: #00b894;
-  --blue-btn: #3b82f6;
-  --red-btn: #ef4444;
-  --red-hover: #dc2626;
-  --red-light: #fee2e2;
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
-  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
-}
-
-body.modo-oscuro main {
-  --bg-main: #0f172a;
-  --bg-panel: #2a2c36;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --border-color: #334155;
-  --input-bg: #1e1f26;
-  --card-bg: #353846;
-  --red-light: #4c1d1d;
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
-}
-
-/* Contenedor de la vista dentro del <main> compartido */
-.main-content {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: calc(100vh - 8rem);
-  padding: 2rem 3rem;
-  background-color: var(--bg-panel);
-  color: var(--text-primary);
-  border-radius: 1rem;
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-}
-
-/* Barra de título: botón Regresar a la izquierda, título al centro */
-.main-content .barra-titulo {
-  border-bottom: 1px solid var(--border-color);
-  margin-bottom: 2rem;
-  padding-bottom: 1rem;
-}
-
-.main-content .titulo-pagina {
-  color: var(--text-primary);
-  font-size: 1.8rem;
-  font-weight: 700;
-}
-
-/* Aviso flotante (reemplaza a los alert) */
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 2rem;
-  transform: translateX(-50%);
-  z-index: 600;
-  max-width: calc(100vw - 2rem);
-  padding: 0.8rem 1.4rem;
-  border-radius: 0.6rem;
-  background-color: #0f172a;
-  color: #ffffff;
-  font-size: 0.95rem;
-  font-weight: 600;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-}
-.toast.error { background-color: #b91c1c; }
-.toast.ok { background-color: #047857; }
+/* =============================================================================
+   CONFIGURACIÓN — Datos
+   Requiere: tokens.css, base.css y vista-config.css cargados ANTES
+   ============================================================================= */
 
 .datos-container {
-  max-width: 750px;
-  width: 100%;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    width: 100%;
+    max-width: 46rem;
+    margin: 0 auto;
 }
 
 .datos-section {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+/* Zona de peligro */
+.datos-section:has(.row-delete-trigger) {
+    border-color: color-mix(in srgb, var(--danger) 35%, var(--border));
+    background-color: color-mix(in srgb, var(--danger-soft) 55%, var(--surface));
+}
+
+.divider {
+    display: none;
 }
 
 .row-download {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
 }
 
 .label-title {
-  font-size: 16px;
-  font-weight: 700;
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--text);
+}
+
+.btn-gray-action,
+.btn-red-action,
+.btn-red-solid {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.125rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease),
+                transform var(--dur-fast) var(--ease);
+}
+
+.btn-gray-action:active,
+.btn-red-action:active,
+.btn-red-solid:active {
+    transform: translateY(1px);
 }
 
 .btn-gray-action {
-  background-color: #e2e8f0;
-  color: #1e293b;
-  border: none;
-  padding: 11px 20px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: background-color 0.2s;
-}
-.btn-gray-action:hover { background-color: #cbd5e1; }
-
-body.modo-oscuro .btn-gray-action {
-  background-color: #334155;
-  color: #f8fafc;
+    background-color: var(--surface);
+    border-color: var(--border-strong);
+    color: var(--text);
 }
 
-.status-msg {
-  font-size: 13.5px;
-  font-weight: 600;
-  margin-top: 4px;
-}
-
-.text-red { color: #ef4444; }
-.text-green { color: #10b981; }
-
-.divider {
-  border: none;
-  border-top: 1px solid var(--border-color);
-  margin: 10px 0;
-}
-
-.row-delete-trigger {
-  display: flex;
-  align-items: center;
-  gap: 15px;
+.btn-gray-action:hover {
+    background-color: var(--surface-2);
+    border-color: var(--primary);
 }
 
 .btn-red-action {
-  background-color: #ff7675;
-  color: white;
-  border: none;
-  padding: 11px 22px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: opacity 0.2s;
-}
-.btn-red-action:hover { opacity: 0.9; }
-
-.warning-ico {
-  width: 24px;
-  height: 24px;
-  object-fit: contain;
-}
-.warning-emoji {
-  font-size: 22px;
+    background-color: var(--surface);
+    border-color: var(--danger);
+    color: var(--danger-text);
 }
 
-/* Tarjeta desplegable de contraseña */
-.delete-card {
-  background-color: var(--bg-main);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  padding: 25px;
-  margin-top: 10px;
-  box-shadow: var(--shadow-lg);
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.form-row {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.form-row label {
-  width: 150px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.input-with-icon {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex: 1;
-  max-width: 320px;
-}
-
-.input-with-icon input {
-  flex: 1;
-  padding: 10px 14px;
-  border: 1.5px solid var(--border-color);
-  border-radius: 8px;
-  font-size: 14px;
-  background-color: var(--input-bg);
-  color: var(--text-primary);
-  outline: none;
-}
-
-.icon-btn {
-  background: var(--input-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  cursor: pointer;
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.ico-sm {
-  width: 18px;
-  height: 18px;
-  object-fit: contain;
-}
-
-body.modo-oscuro .icon-btn .ico-sm {
-  filter: invert(1);
-}
-
-.delete-warning-text {
-  font-size: 13px;
-  color: var(--text-secondary);
-  line-height: 1.5;
-  max-width: 500px;
+.btn-red-action:hover {
+    background-color: var(--danger-soft);
 }
 
 .btn-red-solid {
-  background-color: var(--red-btn);
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.2s;
-  text-align: center;
+    background-color: var(--danger);
+    color: var(--on-danger);
 }
-.btn-red-solid:hover { background-color: var(--red-hover); }
 
-/* --- VENTANA MODAL FINAL --- */
+.btn-red-solid:hover {
+    background-color: var(--danger-hover);
+}
+
+.status-msg {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius);
+    font-size: var(--text-sm);
+    font-weight: 500;
+}
+
+.text-red {
+    background-color: var(--warning-soft);
+    color: var(--warning-text);
+}
+
+.text-green {
+    background-color: var(--success-soft);
+    color: var(--success-text);
+}
+
+.row-delete-trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.warning-ico {
+    width: 1.5rem;
+    height: 1.5rem;
+    object-fit: contain;
+}
+
+.warning-emoji {
+    font-size: var(--text-xl);
+}
+
+/* Tarjeta desplegable de confirmación */
+.delete-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-top: var(--space-2);
+    padding: var(--space-5);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    animation: desplegar var(--dur) var(--ease-out) both;
+}
+
+@keyframes desplegar {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.delete-card .form-row label {
+    width: 10rem;
+}
+
+.input-with-icon input {
+    flex: 1;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--input-border);
+    border-radius: var(--radius);
+    background-color: var(--input-bg);
+    color: var(--text);
+    font-size: var(--text-sm);
+    transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.input-with-icon input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: var(--shadow-focus);
+}
+
+body.modo-oscuro .icon-btn .ico-sm {
+    filter: invert(1);
+}
+
+.delete-warning-text {
+    max-width: 34rem;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+.delete-card .btn-red-solid {
+    align-self: flex-start;
+}
+
+/* ===== Modal de confirmación final ===== */
+
 .modal-overlay {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(4px);
-  z-index: 500;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 30px;
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-6);
+    background-color: var(--overlay);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
 }
 
 .modal-box {
-  background-color: var(--bg-panel);
-  padding: 35px;
-  border-radius: 16px;
-  max-width: 480px;
-  width: 100%;
-  box-shadow: var(--shadow-lg);
-  border: 1px solid var(--border-color);
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    width: 100%;
+    max-width: 28rem;
+    padding: var(--space-8);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--danger);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    color: var(--text);
 }
 
 .modal-text {
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.6;
+    margin-bottom: var(--space-3);
+    font-size: var(--text-base);
+    font-weight: 500;
 }
 
-.hidden {
-  display: none !important;
-}
-
-/* --- DISEÑO RESPONSIVE PARA DISPOSITIVOS MÓVILES Y TABLETS --- */
-@media (max-width: 900px) {
-  .main-content {
-    padding: 25px 20px;
-    height: auto;
-  }
-
-  .row-download {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .btn-gray-action {
-    width: 100%;
-    text-align: center;
-  }
-
-  .form-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  .form-row label {
-    width: 100%;
-  }
-
-  .input-with-icon {
-    max-width: 100%;
-    width: 100%;
-  }
-}
-/* Icono decorativo grande (base de datos) al 50% */
+/* Icono decorativo */
 .icono-decorativo {
-  position: absolute;
-  right: 3rem;
-  bottom: 2rem;
-  width: min(16rem, 22vw);
-  height: auto;
-  object-fit: contain;
-  opacity: 0.5;
-  pointer-events: none;
+    position: absolute;
+    right: var(--space-10);
+    bottom: var(--space-8);
+    width: min(14rem, 20vw);
+    height: auto;
+    object-fit: contain;
+    opacity: 0.05;
+    pointer-events: none;
 }
 
-body.modo-oscuro .icono-decorativo { filter: invert(1); }
+body.modo-oscuro .icono-decorativo {
+    filter: invert(1);
+}
+
+/* ===== Responsive ===== */
 
 @media (max-width: 1100px) {
-  .icono-decorativo { display: none; }
+    .icono-decorativo {
+        display: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .datos-section {
+        padding: var(--space-5);
+    }
+
+    .row-download {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .row-delete-trigger {
+        align-items: flex-start;
+    }
+
+    .delete-card .form-row label {
+        width: auto;
+    }
+
+    .delete-card .btn-red-solid {
+        align-self: stretch;
+    }
 }

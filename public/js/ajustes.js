@@ -61,7 +61,9 @@
     escalaTexto = (p.tamano || 100) / 100;
     programarEscala();
     root.style.setProperty('--filtro-contraste', p.contraste > 1 ? `contrast(${p.contraste})` : 'none');
-    root.style.setProperty('--fuente-app', p.fuente || 'Arial, Helvetica, sans-serif');
+    // Sin fuente elegida se usa la del sistema de diseño (tokens.css)
+    if (p.fuente) root.style.setProperty('--fuente-app', p.fuente);
+    else root.style.removeProperty('--fuente-app');
     if (p.color) body.style.setProperty('--color-h1', p.color);
     else body.style.removeProperty('--color-h1');
   }

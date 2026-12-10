@@ -6,7 +6,12 @@
   <title>Configuración - Accesibilidad</title>
   <link rel="icon" href="/img/icono_accesibilidad.png" type="image/png">
  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/vista-config.css">
   <link rel="stylesheet" href="/css/accesibilidad.css">
 </head>
 <body>
@@ -45,7 +50,7 @@
             <div class="font-select-bar">
               <label for="selectFuente" class="font-select-label">Fuente actual:</label>
               <select id="selectFuente" class="font-dropdown">
-                <option value="">Predeterminada (Arial)</option>
+                <option value="">Predeterminada (Inter)</option>
                 <option value="Arial, sans-serif">Arial</option>
                 <option value="'Courier New', monospace">Courier New</option>
                 <option value="Georgia, serif">Georgia</option>

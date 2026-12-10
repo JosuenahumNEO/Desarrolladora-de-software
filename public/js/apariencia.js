@@ -13,8 +13,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const itemModo = document.getElementById("item-modo");
     const iconoModo = document.getElementById("icono-modo");
 
-    const ICONO_LUNA = "../../public/svg/moon-sat.svg";
-    const ICONO_SOL = "../../public/svg/sun-light.svg";
+    const ICONO_LUNA = "/svg/moon-sat.svg";
+    const ICONO_SOL = "/svg/sun-light.svg";
 
     // ==========================================
     // 2. MENÚ HAMBURGUESA
@@ -30,11 +30,11 @@ document.addEventListener("DOMContentLoaded", () => {
             if (imagen.src.includes("keyframes.svg") &&
                 !imagen.src.includes("keyframes-solid.svg")) {
 
-                imagen.src = "../../public/svg/keyframes-solid.svg";
+                imagen.src = "/svg/keyframes-solid.svg";
 
             } else {
 
-                imagen.src = "../../public/svg/keyframes.svg";
+                imagen.src = "/svg/keyframes.svg";
 
             }
 

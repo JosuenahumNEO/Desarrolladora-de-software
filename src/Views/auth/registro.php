@@ -10,8 +10,10 @@
     <!-- Tipografía Inter & Iconos Font Awesome (mismo stack que los paneles Home) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="/svg/cube-hole.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/tokens.css">
 
     <!-- Hoja de estilos del registro -->
     <link rel="stylesheet" href="/css/registro.css">

@@ -1,108 +1,91 @@
-/* CONÓCENOS — estilos mínimos: sin efectos nuevos */
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #ffffff;
-    color: #222222;
-    line-height: 1.5;
-}
-
-.cabecera {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem 2rem;
-    border-bottom: 1px solid #e5e5e5;
-}
-
-.cabecera-marca {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-weight: bold;
-    color: #222222;
-    text-decoration: none;
-}
-
-.cabecera-logo {
-    width: 1.8rem;
-    height: 1.8rem;
-}
-
-.cabecera-volver {
-    color: #1100cc;
-    text-decoration: none;
-    font-weight: bold;
-}
+/* =============================================================================
+   HOME / CONÓCENOS — Equipo
+   Requiere: tokens.css y publico.css cargados ANTES
+   ============================================================================= */
 
 .conocenos {
-    max-width: 1000px;
+    width: 100%;
+    max-width: 64rem;
     margin: 0 auto;
-    padding: 2rem;
+    padding: var(--space-16) var(--space-6);
 }
 
 .conocenos-intro {
+    max-width: 40rem;
+    margin: 0 auto var(--space-12);
     text-align: center;
-    margin: 1.5rem 0 2.5rem;
 }
 
 .eyebrow {
-    font-size: 0.8rem;
-    font-weight: bold;
+    margin-bottom: var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #666666;
-    margin-bottom: 0.4rem;
+    color: var(--primary-text);
 }
 
 .conocenos-intro h1 {
-    font-size: 2rem;
-    margin-bottom: 0.8rem;
+    font-size: var(--text-5xl);
+    font-weight: 800;
+    letter-spacing: -0.035em;
 }
 
 .intro-texto {
-    color: #555555;
-    max-width: 640px;
-    margin: 0 auto;
+    margin-top: var(--space-5);
+    font-size: var(--text-lg);
+    color: var(--text-muted);
 }
 
 .equipo {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--space-6);
 }
 
 .miembro {
-    width: 240px;
-    padding: 1.5rem;
-    border: 1px solid #e5e5e5;
-    border-radius: 8px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.9rem;
+    gap: var(--space-4);
+    padding: var(--space-8) var(--space-6);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xs);
     text-align: center;
+    transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.miembro:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
 }
 
 .foto {
-    width: 110px;
-    height: 110px;
-    border-radius: 50%;
-    background-color: #91a2d9;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.8rem;
-    font-weight: bold;
+    display: grid;
+    place-items: center;
+    width: 6rem;
+    height: 6rem;
+    border-radius: var(--radius-full);
+    background:
+        radial-gradient(circle at 80% 15%, rgba(45, 212, 191, 0.45), transparent 60%),
+        linear-gradient(160deg, var(--slate-900), var(--teal-900));
+    color: #FFFFFF;
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    box-shadow: 0 0 0 4px var(--surface), 0 0 0 6px var(--primary-soft-2);
 }
 
 .nombre {
-    font-size: 1.1rem;
+    font-size: var(--text-xl);
+    font-weight: 700;
+}
+
+@media (max-width: 640px) {
+    .conocenos {
+        padding: var(--space-10) var(--space-4);
+    }
 }

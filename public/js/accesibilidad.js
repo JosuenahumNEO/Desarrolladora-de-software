@@ -26,7 +26,8 @@
     // La "A" del contraste crece con el nivel para dar una pista visual
     valorContraste.style.opacity = String(0.45 + (prefs.contraste - 1) * 0.55);
 
-    const fuente = prefs.fuente || 'Arial, Helvetica, sans-serif';
+    // Sin fuente elegida se usa la del sistema de diseño (Inter)
+    const fuente = prefs.fuente || '';
     textoMuestra.style.fontFamily = fuente;
     previewLetraAa.style.fontFamily = fuente;
     previewLetraAa.style.color = prefs.color || '';

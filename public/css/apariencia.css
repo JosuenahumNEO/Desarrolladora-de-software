@@ -1,837 +1,228 @@
-/* COLORIMETRÍA Y NORMAS BASE */
-:root {
-    /* Modo Claro */
-    --color-bg-body: #ffffff;
-    /* ahorita lo cambio al actualizado*/
-    /* LOS DE FRONT NO LO HAN actualizado >:( */
-    --color-h1: #000000;
-    --color-h2-p: #ffffff;
-    --color-button: #008a0e;
-    --color-interactive: #91a2d9;
+/* =============================================================================
+   CONFIGURACIÓN — Apariencia
+   Requiere: tokens.css y base.css cargados ANTES
+   ============================================================================= */
 
-    /*Estilos propios del html (los de frontend no le saben)*/
-    --bg-card: #34e6aa;
-    --bg-input: #e9ecef;
-    --menu-color: #000000;
-    --Advertencia-color1: #db0606;
-    --Advertencia-color2: #ca0404;
+#main .titulo-pagina {
+    padding-bottom: var(--space-2);
 }
 
-/* Si activas clase 'modo-oscuro' en el body entonces: (ACTUALIZE ESTO A COMO CREI QUE SE VE BIEN PORQUE ESTA RARO EN LUCID)*/
-body.modo-oscuro {
-    --color-bg-body: #1e1f26;
-    --color-h1: #f1f5f9;
-    --color-h2-p: #ffffff;
-    --color-button: #10b981;
-    --color-interactive: #6d8fe8;
-    --bg-card: #2a2c36;
-    --bg-input: #353846;
-    --menu-color: #f1f5f9;
-}
-
-/* Campos del Formulario */
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: Arial, Helvetica, sans-serif;
-}
-
-/*body*/
-
-body {
-    background-color: var(--color-bg-body);
-    width: 100%;
-    height: 100%;
-
-}
-
-/*header*/
-
-header {
-    z-index: 200;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    padding: 0.45rem 2rem 0.45rem 1.27rem;
-    border-bottom: 1px solid var(--color-interactive);
-    position: fixed;
-    background-color: var(--bg-card);
-    top: 0;
-    left: 0;
-}
-
-/*Port devs y ico del sidebar a la izq*/
-.left {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1.4rem;
-}
-
-/*Menu*/
-.menu-container {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-}
-
-.menu {
-    width: 1.5rem;
-    height: 37%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-.menu div {
-    width: 100%;
-    height: 0.18rem;
-    background-color: var(--menu-color);
-}
-
-
-/*PortDevs y su ico*/
-.brand {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 0.6rem;
-}
-
-.brand .logo {
-    width: 1.7rem;
-}
-
-.brand .name {
-    font-size: 1.5rem;
-    font-weight: 900;
-    color: var(--color-h1);
-}
-
-/*seccion derecha/ Aqui nomas esta la imagen de momento*/
-.right {
-    display: flex;
-    justify-content: center;
-}
-
-.right img {
-    width: 1.5rem;
-    margin: 0.5rem;
-}
-
-.right .user {
-    width: 2.2rem;
-    height: 2.2rem;
-    border-radius: 60%;
-}
-
-/*seccion del side bar*/
-
-/*side bar*/
-.sidebar {
-    margin-top: 4rem;
-    width: 4rem;
-    height: calc(100vh - 4rem);
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 100;
-    padding: 1.1rem 0;
-    border-right: 1px solid var(--color-interactive);
-    overflow: auto;
-    background-color: var(--color-bg-body);
-    transition: width 0.5s ease;
-
-    display: flex;
-    flex-direction: column;
-}
-
-.sidebar nav {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-.sidebar ul {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    list-style: none;
-}
-
-.sidebar.menu-toggle {
-    width: 15rem;
-}
-
-.sidebar img {
-    width: 1.6rem;
-    flex-shrink: 0;
-}
-
-/* Logout: se empuja al fondo del sidebar */
-.sidebar li.down {
-    margin-top: auto;
-}
-
-/* Botones del sidebar (antes eran <a>) */
-.btn-sidebar {
-    display: flex;
-    align-items: center;
-    gap: 1.6rem;
-    width: calc(100% - 1rem);
-    margin: 0 0.5rem;
-    padding: 0.9rem 0.7rem;
-    border: none;
-    border-radius: 0.5rem;
-    background: none;
-    font: inherit;
-    text-align: left;
-    white-space: nowrap;
-    overflow: hidden;
-    cursor: pointer;
-    color: var(--color-h1);
-}
-
-.btn-sidebar .texto {
-    flex: 1;
-}
-
-.btn-sidebar:hover {
-    background-color: var(--color-interactive);
-}
-
-.btn-sidebar.selected {
-    color: var(--color-h2-p);
-    background-color: var(--color-interactive);
-}
-
-.btn-sidebar.red-jhon {
-    color: var(--color-h2-p);
-    background-color: var(--Advertencia-color2);
-}
-
-.btn-sidebar.red-jhon:hover {
-    background-color: var(--Advertencia-color1);
-}
-
-/* Con el sidebar colapsado solo se ven los iconos */
-.sidebar:not(.menu-toggle) .switch {
-    display: none;
-}
-
-
-.slider {
-    position: absolute;
-    inset: 0;
-    background-color: #cbd5e1;
-    border-radius: 999px;
-    transition: background-color 0.3s;
-}
-
-.slider::before {
-    content: "";
-    position: absolute;
-    width: 1rem;
-    height: 1rem;
-    left: 0.15rem;
-    top: 0.15rem;
-    background-color: #ffffff;
-    border-radius: 50%;
-    transition: transform 0.3s;
-}
-
-.btn-sidebar[aria-checked="true"] .slider {
-    background-color: var(--color-button);
-}
-
-.btn-sidebar[aria-checked="true"] .slider::before {
-    transform: translateX(1.1rem);
-}
-
-/*Main*/
-
-main {
-    margin-top: 4rem;
-    margin-left: 4rem;
-    padding: 2rem;
-    transition: padding-left 0.8s ease;
-
-}
-
-main.menu-toggle {
-    margin-left: 14.4rem;
-}
-
-/*Contenido en main (CUADRICULAS DE TARJETAS)*/
-
-/* Contenedor principal de la cuadrícula */
-.cuadricula-flex {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    align-items: stretch;
-}
-
-/* Cada columna es un flex vertical */
-.columna {
-    flex: 1 1 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    min-width: 0;
-}
-
-/* Estilos comunes de las tarjetas */
-.card1,
-.card2,
-.card3 {
-    background-color: var(--bg-card);
-    border-radius: 1rem;
-    padding: 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    color: var(--color-h1);
-}
-
-
-/* Tarjeta alta (Apariencia, Idioma, Seguridad): título arriba, icono abajo a la derecha */
-.card1 {
-    flex: 2 1 0;
-    /* Esta ocupa el doble de espacio vertical */
-    min-height: 10rem;
-    flex-direction: column;
-    align-items: stretch;
-}
-
-.card1 .icono {
-    align-self: flex-end;
-    margin-top: auto;
-}
-
-/* Tarjeta Lowkey->baja (Cuenta, Privacidad, Soporte, etc.): título a la izquierda, icono a la derecha */
-.card2 {
-    flex: 1 1 0;
-    min-height: 3.5rem;
-    flex-direction: row;
-}
-
-/* Barra completa (Datos) */
-.card3 {
-    flex: 0 0 100%;
-    height: 5rem;
-    flex-direction: row;
-}
-
-/* Iconos*/
-.icono {
-    width: 2rem;
-    height: 2rem;
-    flex-shrink: 0;
-    object-fit: contain;
-}
-
-.icono-grande {
-    width: 6rem;
-    height: 6rem;
-}
-
-/* Ico de tarjeta3*/
-.card3 .icono {
-    width: 2.2rem;
-    height: 2.2rem;
-}
-
-/* COLORES DE CADA TARJETA (según el sketch aprox) */
-
-.cuenta {
-    background-color: #5b5fe0;
-    color: #ffffff;
-}
-
-.idioma {
-    background-color: #ffd93b;
-}
-
-.apariencia {
-    background-color: #ffd6f2;
-}
-
-.accesibilidad {
-    background-color: #f0524f;
-    color: #ffffff;
-}
-
-
-.notificaciones {
-    background-color: #1fc4a0;
-    color: #ffffff;
-}
-
-.privacidad {
-    background-color: #fff6a8;
-}
-
-.soporte {
-    background-color: #ffd6d6;
-}
-
-.seguridad {
-    background-color: #cfe3f7;
-}
-
-.datos {
-    background-color: #e4e4e4;
-}
-
-/*SWITCH QUE CAMBIA EL MODO OSCURO*/
-
-
-/* Switch para que el input se oculte y el clic lo maneja la fila completa */
-.switch {
-    position: relative;
-    display: inline-block;
-    width: 2.4rem;
-    height: 1.3rem;
-    flex-shrink: 0;
-}
-
-.switch input:checked+.slider::before {
-    transform: translateX(1.1rem);
-}
-
-/* con el sidebar colapsado solo se ve el icono */
-.sidebar:not(.menu-toggle) .switch {
-    display: none;
-}
-
-/* cambia el texto legible sobre las tarjetas pastel en modo oscuro */
-.idioma,
-.apariencia,
-.privacidad,
-.soporte,
-.seguridad,
-.datos,
-.idioma h3,
-.apariencia h3,
-.privacidad h3,
-.soporte h3,
-.seguridad h3,
-.datos h3 {
-    color: #0f172a;
-}
-
-
-/* tarjetas y enlaces como botones */
-button.card1,
-button.card2,
-button.card3 {
-    width: 100%;
-    border: none;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-    transition: filter 0.2s;
-}
-
-button.card1:hover,
-button.card2:hover,
-button.card3:hover {
-    filter: brightness(0.95);
-}
-
-/* texto de cada tarjeta (reemplaza a los h3) */
-.titulo {
-    font-size: 1rem;
-    font-weight: 700;
-    color: inherit;
-}
-
-/* cerrar sesión debajo de las tarjetas */
-.cerrar-sesion {
-    display: block;
-    margin: 2.5rem auto 0;
-    background: none;
-    border: none;
-    font: inherit;
-    color: var(--Advertencia-color1);
-    text-decoration: underline;
-    cursor: pointer;
-}
-
-/* ===== CORRECCIÓN DE TARJETAS E ICONOS ===== */
-
-/* Título de la página (el "Configuración" de arriba) */
-.titulo-pagina {
+#main > p:not(.titulo-pagina) {
+    max-width: 40rem;
+    margin: 0 auto var(--space-8);
+    font-size: var(--text-base);
+    color: var(--text-muted);
     text-align: center;
-    padding-bottom: 2rem;
-    font-size: 2rem;
-    color: var(--color-h1);
 }
 
-/* El alto de cada tarjeta sale de su contenido, con min-height como mínimo.
-   Las proporciones se mantienen con flex-grow. */
-.card1 {
-    flex: 2 1 auto;
-    min-height: 10rem;
-}
-
-.card2 {
-    flex: 1 1 auto;
-    min-height: 3.5rem;
-}
-
-.card3 {
-    flex: 0 0 100%;
-    min-height: 5rem;
-}
-
-/* Texto de cada tarjeta: alineado a la izquierda y sin espacio extra */
-.card1 .titulo,
-.card2 .titulo,
-.card3 .titulo {
-    text-align: left;
-    padding: 0;
-    font-size: 1rem;
-    font-weight: 700;
-}
-
-/* Iconos: tamaño fijo, sin deformarse ni salirse de la tarjeta */
-.icono {
-    width: 2rem;
-    height: 2rem;
-    flex-shrink: 0;
-    object-fit: contain;
-}
-
-.icono-grande {
-    width: 6rem;
-    height: 6rem;
-}
-
-.card3 .icono {
-    width: 2.2rem;
-    height: 2.2rem;
-}
-
-/* Tarjetas altas: icono abajo a la derecha */
-.card1 .icono {
-    align-self: flex-end;
-    margin-top: auto;
-}
-
-
-
-/*Responsive*/
-
-/*quise dejarlo en max-width 400px pero se veia mal por ahi de 480px esta bien pero por si acaso esta en 500px*/
-@media (max-width:500px) {
-    .right .icons-header {
-        display: none;
-    }
-
-    .sidebar {
-        width: 0;
-    }
-
-    main {
-        margin-left: 0;
-    }
-
-    main.menu-toggle {
-        margin-left: 0;
-    }
-}
-
-/* Versión para pantallas chicas */
-@media (max-width: 700px) {
-    .card1 {
-        min-height: 7rem;
-    }
-
-    .card2 {
-        min-height: 3rem;
-    }
-
-    .card1 .titulo,
-    .card2 .titulo,
-    .card3 .titulo {
-        font-size: 0.85rem;
-    }
-
-    .icono {
-        width: 1.4rem;
-        height: 1.4rem;
-    }
-
-    .icono-grande {
-        width: 3.5rem;
-        height: 3.5rem;
-    }
-
-    .card3 .icono {
-        width: 1.6rem;
-        height: 1.6rem;
-    }
-}
-
-
-
-/*Codigo de Oyoque Para la vista de apariencia*/
-
-/* ==========================================
-   CONTENIDO DE LA VISTA: APARIENCIA
-   Se conserva el diseño general de plantilla.css
-========================================== */
-
-/* Colores propios del contenido */
-:root {
-    --texto-secundario: #64748B;
-    --tarjeta-apariencia: #FFFFFF;
-    --seleccion-apariencia: #CFE3FF;
-    --sombra-apariencia: rgba(0, 0, 0, 0.16);
-}
-
-/* Colores del contenido cuando se activa el modo oscuro */
-body.modo-oscuro {
-    --texto-secundario: #CBD5E1;
-    --tarjeta-apariencia: #273449;
-    --seleccion-apariencia: #344B69;
-    --sombra-apariencia: rgba(0, 0, 0, 0.35);
-}
-
-/* Contenido principal */
-#main {
-    color: var(--color-h1);
-}
-
-/* Título y descripción */
-.titulo-pagina {
-    margin: 0 0 12px;
-    padding-bottom: 0;
-    text-align: center;
-    font-size: 2rem;
-    font-weight: 600;
-    color: var(--color-h1);
-}
-
-#main>p:not(.titulo-pagina) {
-    margin: 0 0 48px;
-    text-align: center;
-    color: var(--texto-secundario);
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-/* Cuadrícula de las dos tarjetas */
+/* Dos tarjetas: claro / oscuro */
 .opciones {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-    gap: 35px;
+    gap: var(--space-6);
     width: 100%;
-    max-width: 1050px;
+    max-width: 56rem;
     margin: 0 auto;
 }
 
 .tarjeta {
     min-width: 0;
-    padding: 15px;
-    border: 2px solid transparent;
-    border-radius: 9px;
-    background: var(--tarjeta-apariencia);
-    color: var(--color-h1);
-    box-shadow: 0 5px 9px var(--sombra-apariencia);
-    transition:
-        transform 0.2s ease,
-        border-color 0.2s ease,
-        background-color 0.2s ease,
-        box-shadow 0.2s ease;
-}
-
-.tarjeta.seleccionada {
-    background: var(--seleccion-apariencia);
-    border-color: var(--color-interactive);
+    padding: var(--space-5);
+    background-color: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xs);
+    color: var(--text);
+    transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+                transform var(--dur) var(--ease);
 }
 
 .tarjeta:hover {
     transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.tarjeta.seleccionada {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-soft-2);
 }
 
 .tarjeta h2,
 .seccion-otros h2 {
-    margin: 0 0 18px;
-    color: var(--color-h1);
-    font-size: 17px;
-    font-weight: 500;
-    text-align: center;
+    margin-bottom: var(--space-4);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    text-align: left;
+    color: var(--text);
 }
 
-/* Botón que contiene cada vista previa */
 .boton-modo {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 12px;
+    align-items: stretch;
+    gap: var(--space-4);
     width: 100%;
     padding: 0;
     border: none;
-    border-radius: 5px;
+    border-radius: var(--radius-lg);
     background: transparent;
     color: inherit;
-    font: inherit;
     cursor: pointer;
 }
 
 .boton-modo:focus-visible {
-    outline: 3px solid var(--color-interactive);
+    outline: 2px solid var(--ring);
     outline-offset: 4px;
 }
 
 .texto-seleccion {
-    min-height: 18px;
-    color: var(--texto-secundario);
-    font-size: 12px;
-    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0.5rem var(--space-4);
+    border-radius: var(--radius);
+    background-color: var(--surface-2);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.boton-modo:hover .texto-seleccion {
+    background-color: var(--surface-3);
+    color: var(--text);
 }
 
 .tarjeta.seleccionada .texto-seleccion {
-    color: var(--color-h1);
-    font-weight: bold;
+    background-color: var(--primary);
+    color: var(--on-primary);
 }
 
-/* Marco de las vistas previas */
+/* =============================================================================
+   Vistas previas (miniaturas de la app)
+   ============================================================================= */
+
 .vista-previa {
     display: flex;
     flex-direction: column;
-    overflow: hidden;
     width: 100%;
-    aspect-ratio: 1.5 / 1;
-    border: 2px solid #64748B;
-    border-radius: 8px;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid;
+    border-radius: var(--radius-lg);
     text-align: left;
 }
 
-/* Vista previa clara */
 .tema-claro {
-    background: #FFFFFF;
-    color: #4B5563;
-    border-color: #64748B;
+    background-color: #F8FAFC;
+    border-color: #E2E8F0;
 }
 
 .tema-claro .barra-superior {
-    background: #FFFFFF;
-    border-bottom-color: #D1D5DB;
+    background-color: #FFFFFF;
+    border-bottom-color: #E2E8F0;
 }
 
-.tema-claro .menu-previo,
-.tema-claro .contenido-previo .larga,
-.tema-claro .bloque {
-    background: #D1D5DB;
-}
+.tema-claro .circulo        { background-color: #0F172A; }
+.tema-claro .logo-linea     { background-color: #CBD5E1; }
+.tema-claro .menu-previo    { background-color: #FFFFFF; border: 1px solid #E2E8F0; }
+.tema-claro .menu-previo span { background-color: #CBD5E1; }
+.tema-claro .menu-previo span:first-child { background-color: #0F766E; }
+.tema-claro .contenido-previo .larga { background-color: #E2E8F0; }
+.tema-claro .bloque         { background-color: #FFFFFF; border: 1px solid #E2E8F0; }
 
-/* Vista previa oscura */
 .tema-oscuro {
-    background: #111827;
-    color: #9CA3AF;
-    border-color: #374151;
+    background-color: #0B1120;
+    border-color: #1F2A3D;
 }
 
 .tema-oscuro .barra-superior {
-    background: #008F7A;
-    border-bottom-color: #374151;
+    background-color: #0F172A;
+    border-bottom-color: #1F2A3D;
 }
 
-.tema-oscuro .menu-previo {
-    background: #374151;
-}
+.tema-oscuro .circulo        { background-color: #F1F5F9; }
+.tema-oscuro .logo-linea     { background-color: #334155; }
+.tema-oscuro .menu-previo    { background-color: #0F172A; border: 1px solid #1F2A3D; }
+.tema-oscuro .menu-previo span { background-color: #334155; }
+.tema-oscuro .menu-previo span:first-child { background-color: #2DD4BF; }
+.tema-oscuro .contenido-previo .larga { background-color: #1E293B; }
+.tema-oscuro .bloque         { background-color: #0F172A; border: 1px solid #1F2A3D; }
 
-.tema-oscuro .contenido-previo .larga {
-    background: #9CA3AF;
-}
-
-.tema-oscuro .bloque {
-    background: #4B5563;
-}
-
-/* Elementos internos de las vistas previas */
 .barra-superior {
     display: flex;
     align-items: center;
-    gap: 10px;
-    height: 24%;
+    gap: 6%;
     flex-shrink: 0;
+    height: 18%;
     padding: 0 5%;
-    border-bottom: 1px solid #9CA3AF;
+    border-bottom: 1px solid;
 }
 
 .circulo {
-    width: 22px;
-    aspect-ratio: 1;
     flex-shrink: 0;
-    border-radius: 50%;
-    background: #050505;
+    width: 7%;
+    aspect-ratio: 1;
+    border-radius: 25%;
 }
 
 .linea {
     display: block;
-    height: 8px;
-    border-radius: 8px;
+    height: 6px;
+    border-radius: var(--radius-full);
 }
 
 .logo-linea {
-    width: 45%;
-    margin: 0 auto;
-    background: #4B5563;
+    width: 30%;
 }
 
 .panel-previo {
     display: flex;
     flex: 1;
     min-height: 0;
-    gap: 3%;
+    gap: 4%;
     padding: 4%;
 }
 
 .menu-previo {
     display: flex;
     flex-direction: column;
-    justify-content: space-around;
-    width: 25%;
-    padding: 4%;
+    gap: 10%;
+    width: 22%;
+    padding: 5%;
     border-radius: 6px;
 }
 
 .menu-previo span {
-    height: 5px;
-    border-radius: 5px;
-    background: #9CA3AF;
+    height: 6px;
+    border-radius: var(--radius-full);
 }
 
 .contenido-previo {
     display: flex;
     flex: 1;
-    min-width: 0;
     flex-direction: column;
-    gap: 8%;
+    gap: 7%;
+    min-width: 0;
 }
 
 .contenido-previo .larga {
-    width: 100%;
-    height: 10%;
     flex-shrink: 0;
-    border-radius: 6px;
+    width: 100%;
+    height: 9%;
+}
+
+.contenido-previo .larga + .larga {
+    width: 65%;
 }
 
 .fila {
     display: flex;
     flex: 1;
-    min-height: 0;
     gap: 5%;
+    min-height: 0;
 }
 
 .bloque {
@@ -840,52 +231,51 @@ body.modo-oscuro {
     border-radius: 6px;
 }
 
-.bloque.amarillo {
-    max-width: 35%;
-    background: #FACC15;
-}
+.tema-claro .bloque.amarillo  { flex: 0 0 35%; background: linear-gradient(135deg, #0F766E, #14B8A6); border: none; }
+.tema-oscuro .bloque.amarillo { flex: 0 0 35%; background: linear-gradient(135deg, #0D9488, #2DD4BF); border: none; }
 
-/* Sección Otros temas */
+/* =============================================================================
+   Otros temas (próximamente)
+   ============================================================================= */
+
 .seccion-otros {
-    width: min(440px, 90%);
-    margin: 48px auto 0;
-    padding: 16px 20px;
-    border-radius: 9px;
-    background: var(--tarjeta-apariencia);
-    color: var(--color-h1);
-    box-shadow: 0 5px 9px var(--sombra-apariencia);
-}
-
-.seccion-otros h2 {
-    margin-bottom: 15px;
+    width: 100%;
+    max-width: 56rem;
+    margin: var(--space-8) auto 0;
+    padding: var(--space-5);
+    background-color: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-xl);
+    color: var(--text);
 }
 
 .muestra-temas {
     display: grid;
     grid-template-columns: 3fr 0.5fr 0.7fr;
     grid-template-rows: 1fr 1fr;
-    gap: 10px;
-    height: 145px;
+    gap: var(--space-3);
+    height: 8rem;
+    opacity: 0.85;
 }
 
 .colores {
     display: flex;
     flex-direction: column;
     grid-row: 1 / 3;
-    gap: 10px;
+    gap: var(--space-2);
 }
 
 .colores-secundarios {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    gap: 15px;
+    justify-content: center;
+    gap: var(--space-3);
 }
 
 .color {
     display: block;
-    border-radius: 7px;
+    border-radius: var(--radius-sm);
 }
 
 .colores .color {
@@ -893,77 +283,36 @@ body.modo-oscuro {
 }
 
 .colores-secundarios .color {
-    width: 25px;
-    height: 25px;
+    width: 1.5rem;
+    height: 1.5rem;
     border-radius: 50%;
 }
 
-.muestra-temas>.verde {
+.muestra-temas > .verde {
     grid-column: 3;
     grid-row: 1 / 3;
 }
 
-.rosa {
-    background: #F472D0;
-}
-
-.rojo {
-    background: #EF1717;
-}
-
-.amarillo {
-    background: #FACC15;
-}
-
-.azul {
-    background: #1976E8;
-}
-
-.verde {
-    background: #10B981;
-}
+.rosa     { background-color: #EC4899; }
+.rojo     { background-color: #EF4444; }
+.amarillo { background-color: #F59E0B; }
+.azul     { background-color: #3B82F6; }
+.verde    { background-color: #14B8A6; }
 
 .seccion-otros p {
-    margin: 12px 0 0;
-    color: var(--texto-secundario);
-    font-size: 12px;
+    margin-top: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
     text-align: center;
 }
 
-/* Adaptación a pantallas pequeñas */
-@media (max-width: 700px) {
-    .opciones {
-        gap: 18px;
-    }
-
-    .tarjeta {
-        padding: 10px;
-    }
-}
-
-@media (max-width: 520px) {
+@media (max-width: 600px) {
     .opciones {
         grid-template-columns: 1fr;
+        gap: var(--space-4);
     }
 
     .tarjeta {
-        padding: 15px;
-    }
-
-    .vista-previa {
-        aspect-ratio: 1.6 / 1;
-    }
-
-    .seccion-otros {
-        width: 100%;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    .tarjeta,
-    .tarjeta:hover {
-        transition: none;
-        transform: none;
+        padding: var(--space-4);
     }
 }

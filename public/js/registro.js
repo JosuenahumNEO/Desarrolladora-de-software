@@ -69,11 +69,11 @@ passInput.addEventListener('input', () => {
         label = 'Media';
     } else if (score === 3) {
         pct = '75%';
-        color = '#91a2d9';
+        color = '#0d9488';
         label = 'Buena';
     } else {
         pct = '100%';
-        color = '#10b981';
+        color = '#15803d';
         label = 'Excelente';
     }
 
@@ -97,7 +97,7 @@ function mostrarToast(mensaje, esError = true) {
         toastEl.innerHTML = `
             <span class="toast-notif__icon"></span>
             <span class="toast-notif__text"></span>
-            <button type="button" class="toast-notif__close" aria-label="Cerrar">✕</button>
+            <button type="button" class="toast-notif__close" aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
         `;
         toastEl.querySelector('.toast-notif__close').addEventListener('click', () => {
             toastEl.classList.remove('toast-visible');
@@ -106,7 +106,9 @@ function mostrarToast(mensaje, esError = true) {
     }
 
     toastEl.classList.toggle('toast-error', esError);
-    toastEl.querySelector('.toast-notif__icon').textContent = esError ? '⚠️' : '✅';
+    toastEl.querySelector('.toast-notif__icon').innerHTML = esError
+        ? '<i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>'
+        : '<i class="fa-solid fa-circle-check" aria-hidden="true"></i>';
     toastEl.querySelector('.toast-notif__text').textContent = mensaje;
     toastEl.classList.add('toast-visible');
 

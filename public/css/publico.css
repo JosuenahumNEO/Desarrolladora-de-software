@@ -1,0 +1,73 @@
+/* =============================================================================
+   PÁGINAS PÚBLICAS SECUNDARIAS (Conócenos, Solicitud, Legales)
+   Cabecera compartida. Requiere: tokens.css cargado ANTES
+   ============================================================================= */
+
+.cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    height: var(--header-h);
+    padding: 0 max(var(--space-6), calc((100vw - 72rem) / 2));
+    background-color: color-mix(in srgb, var(--surface) 82%, transparent);
+    border-bottom: 1px solid var(--border);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    backdrop-filter: saturate(160%) blur(14px);
+}
+
+.cabecera-marca {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.cabecera-logo {
+    box-sizing: content-box;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0.375rem;
+    border-radius: var(--radius);
+    background-color: var(--primary-soft-2);
+}
+
+.cabecera-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 2.75rem;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.cabecera-volver:hover {
+    background-color: var(--surface-2);
+    color: var(--text);
+}
+
+@media (max-width: 640px) {
+    .cabecera {
+        padding: 0 var(--space-4);
+    }
+
+    .cabecera-marca span {
+        display: none;
+    }
+}

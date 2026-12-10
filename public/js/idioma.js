@@ -13,8 +13,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const itemModo = document.getElementById("item-modo");
     const iconoModo = document.getElementById("icono-modo");
 
-    const ICONO_LUNA = "../../public/svg/moon-sat.svg";
-    const ICONO_SOL = "../../public/svg/sun-light.svg";
+    const ICONO_LUNA = "/svg/moon-sat.svg";
+    const ICONO_SOL = "/svg/sun-light.svg";
 
     // ==========================================
     // 2. MENÚ LATERAL
@@ -26,9 +26,9 @@ document.addEventListener("DOMContentLoaded", function () {
             main.classList.toggle("menu-toggle");
 
             if (sidebar.classList.contains("menu-toggle")) {
-                imagenMenu.src = "../../public/svg/keyframes-solid.svg";
+                imagenMenu.src = "/svg/keyframes-solid.svg";
             } else {
-                imagenMenu.src = "../../public/svg/keyframes.svg";
+                imagenMenu.src = "/svg/keyframes.svg";
             }
         });
     }

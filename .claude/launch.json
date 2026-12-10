@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "preview-estatico",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:/Users/rafae/AppData/Local/Temp/claude/s/805797173480/scratchpad/preview/server.js"],
+      "port": 8765
+    }
+  ]
+}

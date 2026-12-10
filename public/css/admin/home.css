@@ -1,265 +1,228 @@
-/* =====================================================
-   ADMIN / HOME — Estilos específicos de la pantalla
-   Requiere: base.css cargado ANTES
-   ===================================================== */
+/* =============================================================================
+   ADMIN / HOME — Catálogo de sistemas
+   Requiere: tokens.css y base.css cargados ANTES
+   ============================================================================= */
 
-/* ---- Iconos Font Awesome en header ---- */
-.menu-container .fa-bars {
-    font-size: 1.4rem;
-    color: var(--color-h1);
-    cursor: pointer;
-}
-
-.brand .logo-icon {
-    font-size: 1.6rem;
-    color: var(--color-h1);
-}
-
-.right .user {
-    font-size: 2rem;
-    color: var(--color-h1);
-    margin: 0.25rem;
-}
-
-/* ---- Iconos Font Awesome en sidebar ---- */
-.btn-sidebar i {
-    font-size: 1.2rem;
-    width: 1.6rem;         /* mismo ancho que el img original de base.css */
-    flex-shrink: 0;
-    text-align: center;
-}
-
-/* ---- Tipografía ---- */
-body {
-    font-family: 'Inter', Arial, Helvetica, sans-serif;
-}
-
-/* ---- Título de página ---- */
-.titulo-pagina {
-    font-size: 1.6rem;
+main > .titulo-pagina {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding-bottom: var(--space-2);
+    font-size: var(--text-3xl);
     font-weight: 800;
-    text-align: center;
-    padding-bottom: 1.5rem;
-    color: var(--color-h1);
-    letter-spacing: -0.01em;
 }
 
-/* =====================================================
-   TOOLBAR: barra de búsqueda
-   ===================================================== */
+/* =============================================================================
+   Toolbar: búsqueda
+   ============================================================================= */
 
 .toolbar {
     display: flex;
-    align-items: center;
     justify-content: center;
-    margin-bottom: 2rem;
+    max-width: var(--content-max);
+    margin: var(--space-6) auto var(--space-8);
 }
 
 .search-wrap {
     position: relative;
     width: 100%;
-    max-width: 28rem;
+    max-width: 32rem;
 }
 
 .search-icon {
     position: absolute;
-    left: 0.85rem;
+    left: 1rem;
     top: 50%;
     transform: translateY(-50%);
-    width: 1rem;
-    height: 1rem;
-    color: var(--texto-suave);
+    font-size: 0.95rem;
+    color: var(--text-subtle);
     pointer-events: none;
 }
 
 .search-input {
     width: 100%;
-    padding: 0.6rem 1rem 0.6rem 2.5rem;
-    border: 1px solid var(--color-interactive);
-    border-radius: 9999px;
-    background-color: var(--bg-input);
-    color: var(--color-h1);
-    font: inherit;
-    font-size: 0.9rem;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    min-height: 3rem;
+    padding: 0.75rem 1rem 0.75rem 2.75rem;
+    border: 1px solid var(--input-border);
+    border-radius: var(--radius-full);
+    background-color: var(--input-bg);
+    color: var(--text);
+    font-size: var(--text-sm);
+    box-shadow: var(--shadow-xs);
+    transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.search-input::placeholder {
+    color: var(--text-subtle);
 }
 
 .search-input:focus {
-    border-color: var(--color-interactive);
-    box-shadow: 0 0 0 3px rgba(145, 162, 217, 0.25);
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: var(--shadow-focus);
 }
 
-/* =====================================================
-   GRID DE TARJETAS DE SISTEMAS
-   ===================================================== */
+/* =============================================================================
+   Grid de tarjetas
+   ============================================================================= */
 
 .sw-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-    gap: 1.4rem;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--space-6);
+    max-width: var(--content-max);
+    margin: 0 auto;
 }
 
-/* ---- Tarjeta ---- */
 .sw-card {
-    background-color: var(--bg-card);
-    border-radius: 1rem;
-    overflow: hidden;
     display: flex;
-    flex-direction: row;
-    align-items: stretch;
-    box-shadow: var(--sombra);
-    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+                border-color var(--dur) var(--ease);
 }
 
 .sw-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+    box-shadow: var(--shadow-lg);
 }
 
-/* Slot de icono (lado izquierdo) */
 .sw-card__media {
-    flex: 0 0 5.5rem;
-    background-color: var(--color-interactive);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 7.5rem;
     overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(45, 212, 191, 0.35), transparent 55%),
+        linear-gradient(135deg, var(--slate-900), var(--teal-900));
+}
+
+.sw-card__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 18px 18px;
+    pointer-events: none;
 }
 
 .sw-card__icon {
-    font-size: 2.2rem;
-    color: #ffffff;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--radius-lg);
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--teal-300);
+    font-size: 1.5rem;
 }
 
-/* Cuerpo (lado derecho) */
 .sw-card__body {
     flex: 1;
-    padding: 0.9rem 1rem;
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: var(--space-2);
+    padding: var(--space-5);
 }
 
 .sw-card__name {
-    font-size: 0.85rem;
+    font-size: var(--text-lg);
     font-weight: 700;
-    color: var(--color-h1);
-    line-height: 1.3;
+    color: var(--text);
 }
 
 .sw-card__desc {
-    font-size: 0.75rem;
-    color: var(--color-h1);
-    opacity: 0.75;
-    line-height: 1.45;
     flex: 1;
+    font-size: var(--text-sm);
+    line-height: var(--leading);
+    color: var(--text-muted);
 }
 
 .sw-card__btn {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
     align-self: flex-start;
-    margin-top: 0.3rem;
-    padding: 0.3rem 0.9rem;
-    background-color: var(--color-interactive);
-    color: #ffffff;
-    font-size: 0.75rem;
-    font-weight: 700;
-    border-radius: 9999px;
+    min-height: 2.5rem;
+    margin-top: var(--space-2);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+    background-color: var(--primary-soft-2);
+    color: var(--primary-text);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.02em;
     text-decoration: none;
-    transition: filter 0.18s ease, transform 0.18s ease;
+    transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
 .sw-card__btn:hover {
-    filter: brightness(1.12);
-    transform: translateY(-1px);
+    background-color: var(--primary);
+    color: var(--on-primary);
 }
 
-/* =====================================================
-   FAB — Botón flotante de acción (Agregar sistema)
-   ===================================================== */
+/* =============================================================================
+   FAB — Agregar sistema
+   ============================================================================= */
 
 .fab {
     position: fixed;
-    bottom: 2rem;
-    right: 2rem;
+    right: var(--space-8);
+    bottom: var(--space-8);
     z-index: 300;
-    width: 3.25rem;
-    height: 3.25rem;
-    border-radius: 50%;
-    background-color: var(--color-interactive);
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
     border: none;
+    border-radius: var(--radius-lg);
+    background-color: var(--primary);
+    color: var(--on-primary);
+    box-shadow: var(--shadow-lg);
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
-    transition: transform 0.2s ease, filter 0.2s ease;
+    transition: background-color var(--dur-fast) var(--ease), transform var(--dur) var(--ease);
 }
 
 .fab i {
-    font-size: 1.3rem;
-    color: #ffffff;
+    font-size: 1.25rem;
+    color: inherit;
 }
 
 .fab:hover {
-    transform: scale(1.1) translateY(-2px);
-    filter: brightness(1.12);
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
 }
 
 .fab:active {
     transform: scale(0.96);
 }
 
-/* =====================================================
-   MODO OSCURO — ajustes sobre las tarjetas
-   ===================================================== */
+/* =============================================================================
+   Responsive
+   ============================================================================= */
 
-body.modo-oscuro .sw-card {
-    background-color: var(--bg-card);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
-}
+@media (max-width: 640px) {
+    main > .titulo-pagina {
+        font-size: var(--text-2xl);
+    }
 
-body.modo-oscuro .sw-card__media {
-    background-color: var(--bg-gris);
-}
-
-body.modo-oscuro .search-input {
-    background-color: var(--bg-input);
-    color: var(--color-h1);
-    border-color: var(--color-interactive);
-}
-
-/* =====================================================
-   RESPONSIVE
-   ===================================================== */
-
-@media (max-width: 680px) {
     .sw-grid {
         grid-template-columns: 1fr;
-    }
-
-    .sw-card {
-        flex-direction: column;
-    }
-
-    .sw-card__media {
-        flex: 0 0 8rem;
-        width: 100%;
+        gap: var(--space-4);
     }
 
     .fab {
-        bottom: 1.25rem;
-        right: 1.25rem;
-    }
-}
-
-@media (max-width: 500px) {
-    main {
-        padding: 1.25rem;
-    }
-
-    .titulo-pagina {
-        font-size: 1.25rem;
+        right: var(--space-5);
+        bottom: var(--space-5);
     }
 }
